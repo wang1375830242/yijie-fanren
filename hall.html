@@ -14,16 +14,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0f0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script src="js/theme-init.js?v=20261125a"></script>
+<script src="js/theme-init.js?v=20261130a"></script>
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css?v=20261125a">
-<link rel="stylesheet" href="css/update.css?v=20261125a">
+<link rel="stylesheet" href="css/base.css?v=20261130a">
+<link rel="stylesheet" href="css/update.css?v=20261130a">
 <link rel="stylesheet" href="css/landing.css">
-<link rel="stylesheet" href="css/game.css?v=20261125a">
-<link rel="stylesheet" href="css/hall.css?v=20261125a">
-<link rel="stylesheet" href="css/day.css?v=20261125a">
-<link rel="stylesheet" href="css/spec.css?v=20261125a">
-<link rel="stylesheet" href="css/spec-build.css?v=20261125a">
+<link rel="stylesheet" href="css/game.css?v=20261130a">
+<link rel="stylesheet" href="css/hall.css?v=20261130a">
+<link rel="stylesheet" href="css/day.css?v=20261130a">
+<link rel="stylesheet" href="css/spec.css?v=20261130a">
+<link rel="stylesheet" href="css/spec-build.css?v=20261130a">
 </head>
 <body class="hall-page">
 <noscript><div class="noscript">这个站点需要 JavaScript 才能打开碑林。请开启后刷新。</div></noscript>
@@ -101,11 +101,24 @@
       <span id="smCandles">0 盏</span>
       <span class="sm-flame" aria-hidden="true"></span>
     </div>
+    <div class="sm-thread-head" id="smThreadHead" hidden>
+      <div>
+        <p class="sm-thread-kicker" id="smThreadKicker">碑前留言</p>
+        <h4 class="sm-thread-title" id="smThreadTitle"></h4>
+      </div>
+      <span class="sm-thread-meta" id="smThreadMeta"></span>
+    </div>
+    <p class="sm-thread-note" id="smThreadNote" hidden></p>
+    <div class="sm-msgs" id="smMsgs" aria-live="polite"></div>
+    <div class="sm-reply" id="smReplyBar" hidden>
+      <button class="sm-reply-cancel" id="smReplyCancel" type="button" aria-label="取消回复">×</button>
+      <span>回复 <b id="smReplyName"></b></span>
+      <span class="sm-reply-preview" id="smReplyPreview"></span>
+    </div>
     <div class="sm-msg">
-      <input id="smMsgInput" maxlength="40" placeholder="留一句话。只保存在当前浏览器，不上传服务器。" aria-label="留言">
+      <input id="smMsgInput" maxlength="120" placeholder="留一句话。只保存在当前浏览器，不上传服务器。" aria-label="留言">
       <button class="btn btn--sm" id="smMsgBtn" type="button">留</button>
     </div>
-    <div class="sm-msgs" id="smMsgs"></div>
     <div class="prompt-foot">
       <button class="btn" id="smClose" type="button">合 上</button>
       <span id="smNote">碑上的字是随机生成的，不必当真。</span>
@@ -122,12 +135,13 @@
   </div>
 </footer>
 
-<script src="js/common.js?v=20261125a"></script>
-<script src="js/update-check.js?v=20261125a"></script>
-<script src="js/spec-build.js?v=20261125a"></script>
-<script src="js/spec-theme.js?v=20261125a"></script>
-<script src="js/data.js?v=20261125a"></script>
-<script src="js/canon.js?v=20261125a"></script>
-<script src="js/hall.js?v=20261125a"></script>
+<script src="js/common.js?v=20261130a"></script>
+<script src="js/update-check.js?v=20261130a"></script>
+<script src="js/spec-build.js?v=20261130a"></script>
+<script src="js/spec-theme.js?v=20261130a"></script>
+<script src="js/data.js?v=20261130a"></script>
+<script src="js/canon.js?v=20261130a"></script>
+<script src="js/hall-threads.js?v=20261130a"></script>
+<script src="js/hall.js?v=20261130a"></script>
 </body>
 </html>

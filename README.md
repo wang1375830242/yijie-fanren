@@ -33,7 +33,7 @@ start.bat
 | `index.html` | 卷首。命盘、三界、投胎签、玩法说明、碑林预览 |
 | `play.html` | 推演一世。择界 → 命格卡 → 人生主界面 → 飞升 → 终局 |
 | `life.html` | 人生短码只读回放 |
-| `hall.html` | 碑林。读别人的一生，点灯、留言 |
+| `hall.html` | 碑林。读别人的一生，点灯、留言，也可以回复某条人物留言 |
 | `guestbook.html` | 留言板关闭说明；请改去本机碑林 |
 | `codex.html` | 万宝阁图鉴。境界 / 界域 / 宗门 / 法宝 / 丹药 / 妖兽 |
 | `changelog.html` | 更新纪事。按版本记录玩家可感知的变化 |
@@ -143,7 +143,7 @@ start.bat
 - `yijie.legacy.v1` — 下一世道果（一次性使用）
 - `yijie.run.v1` — 未完成的一世快照
 - `yijie.prefs.v1` — 速度、柔化模式等偏好
-- `yijie.messages.v1` / `yijie.candles.v1` — 本机碑林留言与灯数
+- `yijie.messages.v1` / `yijie.candles.v1` — 本机碑林留言（含人物互聊回复）与灯数
 
 本机记录页（`account.html`）可以查看历史、成就、命格挑战与谱系，并导出 JSON。清理浏览器数据会一起清除这些记录；换设备或换浏览器不会自动带走。
 
@@ -176,6 +176,7 @@ yijie-fanren/
 │  ├─ game.js         推演界面驱动
 │  ├─ landing.js      落地页
 │  ├─ hall.js         碑林
+│  ├─ hall-threads.js 碑林人物互聊种子与回复映射
 │  ├─ codex.js        图鉴
 │  └─ about.js        数据导出
 └─ assets/favicon.svg · og.png

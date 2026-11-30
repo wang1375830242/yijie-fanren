@@ -136,6 +136,11 @@ function waitForChrome(port) {
         expression: "(async () => { const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); document.getElementById('btnBirth').click(); await sleep(1700); const begin = document.getElementById('btnBegin'); if (begin && !begin.hidden) begin.click(); await sleep(500); const auto = document.getElementById('btnAuto'); if (auto) auto.click(); await sleep(2600); return Number(document.getElementById('ageNum').textContent) >= 1; })()",
         expected: true,
       },
+      {
+        url: `${base}/hall.html?reply=qa`,
+        expression: "(async () => { const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); const stele = document.querySelector('.wall-stele[data-id=\"legend-hanli\"]'); if (!stele) return false; stele.click(); await sleep(250); const reply = document.querySelector('#smMsgs [data-reply-message]'); const input = document.getElementById('smMsgInput'); if (!reply || !input) return false; reply.click(); input.value = '测试回复'; document.getElementById('smMsgBtn').click(); await sleep(250); return document.querySelectorAll('#smMsgs .hall-message').length === 7 && !!document.querySelector('#smMsgs .hall-reply-quote'); })()",
+        expected: true,
+      },
     ];
     for (const page of pages) {
       const target = await requestJson(port, "PUT", "/json/new?" + encodeURIComponent(page.url));

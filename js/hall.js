@@ -9,6 +9,9 @@
   const $ = (id) => document.getElementById(id);
 
   const KEY_MSG = "yijie.messages.v1";
+  const THREAD_PREFIX = "thread:";
+  const THREADS = XD.HALL_THREADS || {};
+  const THREAD_BY_LEGEND = XD.HALL_THREAD_BY_LEGEND || {};
   let isPublic = false;
   let apiWritable = false;
   const shared = { candles: {}, messages: {} };
@@ -178,33 +181,82 @@
     const source = isPublic ? shared.candles : U.store.candles();
     return Object.values(source).reduce((sum, n) => sum + (Number(n) || 0), 0);
   }
-  function normalizeMessage(item) {
-    if (typeof item === "string") return { id: "", text: item, name: "", userId: null };
+  function normalizeReply(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const text = String(raw.text || "").trim();
+    if (!text) return null;
+    return {
+      id: String(raw.id || ""),
+      name: String(raw.name || ""),
+      text,
+    };
+  }
+
+  function normalizeMessage(item, fallbackId) {
+    if (typeof item === "string") {
+      return { id: String(fallbackId || ""), text: item, name: "", userId: null, createdAt: "", replyTo: null, isSeed: false };
+    }
     if (!item || typeof item !== "object") return null;
     return {
-      id: String(item.id || ""),
+      id: String(item.id || fallbackId || ""),
       text: String(item.text || ""),
       name: String(item.name || ""),
       userId: item.userId == null ? null : Number(item.userId),
       createdAt: String(item.createdAt || ""),
+      replyTo: normalizeReply(item.replyTo),
+      isSeed: Boolean(item.isSeed),
     };
   }
 
+  function threadForLegend(id) {
+    const tid = THREAD_BY_LEGEND[id];
+    return tid ? THREADS[tid] || null : null;
+  }
+
+  function threadStorageKey(thread) {
+    return THREAD_PREFIX + thread.id;
+  }
+
   function messagesFor(id) {
-    const pub = (isPublic ? shared.messages[id] || [] : []).map(normalizeMessage).filter(Boolean);
-    const local = (MSG[id] || []).map(normalizeMessage).filter(Boolean);
+    const thread = threadForLegend(id);
+    const sourceKey = thread ? threadStorageKey(thread) : id;
+    const local = (MSG[sourceKey] || []).map((m, i) => normalizeMessage(m, `legacy-${sourceKey}-${i}`)).filter(Boolean);
+    let seed = [];
+    if (thread) {
+      seed = (thread.messages || []).map((m) => normalizeMessage({ ...m, isSeed: true }, m.id));
+    }
+    const pub = (isPublic ? shared.messages[id] || [] : []).map((m, i) => normalizeMessage(m, `pub-${id}-${i}`)).filter(Boolean);
     const seen = new Set();
-    return pub.concat(local).filter((m) => {
+    return seed.concat(pub, local).filter((m) => {
       const key = m.id || m.text;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    }).slice(-20);
+    }).slice(-60);
+  }
+
+  function shortText(value, length) {
+    const text = String(value || "").replace(/\s+/g, " ").trim();
+    const max = length || 34;
+    return text.length > max ? text.slice(0, max) + "…" : text;
   }
 
   function messageHTML(message) {
-    const mine = false;
-    return `<div class="hall-message"><div>${message.name ? `<b class="hall-message-name">${U.esc(message.name)}</b>` : ""}<span>${U.esc(message.text)}</span></div>${mine && message.id ? `<button class="hall-message-delete" type="button" data-delete-message="${U.esc(message.id)}">删除</button>` : ""}</div>`;
+    const name = message.name || "你";
+    const reply = message.replyTo
+      ? `<div class="hall-reply-quote"><b>回复 @${U.esc(message.replyTo.name || "你")}</b><span>${U.esc(shortText(message.replyTo.text))}</span></div>`
+      : "";
+    const tag = message.isSeed
+      ? '<span class="hall-message-tag">人物</span>'
+      : '<span class="hall-message-tag is-user">本机</span>';
+    const replyButton = message.id
+      ? `<button class="hall-reply-btn" type="button" data-reply-message="${U.esc(message.id)}">回复</button>`
+      : "";
+    return `<article class="hall-message${message.isSeed ? " is-seed" : ""}">
+      <div class="hall-message-head"><b class="hall-message-name">${U.esc(name)}</b>${tag}${replyButton}</div>
+      ${reply}
+      <p class="hall-message-text">${U.esc(message.text)}</p>
+    </article>`;
   }
 
   /* ---------- 汇总 ---------- */
@@ -348,7 +400,86 @@
 
   /* ---------- 详情 ---------- */
   let current = null;
+  let currentThread = null;
+  let replyTarget = null;
   let releaseHallTrap = null;
+
+  function composerKey() {
+    return currentThread ? threadStorageKey(currentThread) : current.id;
+  }
+
+  function renderMessages() {
+    if (!current) return;
+    const msgs = messagesFor(current.id);
+    const box = $("smMsgs");
+    box.innerHTML = msgs.length
+      ? msgs.map((m) => messageHTML(m)).join("")
+      : '<p class="sm-msgs-empty">还没有留言。先留一句。</p>';
+    const meta = $("smThreadMeta");
+    if (meta && currentThread) {
+      meta.textContent = `${currentThread.evidence || "二创对白"} · ${msgs.length} 条`;
+    } else if (meta) {
+      meta.textContent = `${msgs.length} 条`;
+    }
+    requestAnimationFrame(() => {
+      box.scrollTop = box.scrollHeight;
+    });
+  }
+
+  function setThreadHeader(x) {
+    const head = $("smThreadHead");
+    const kicker = $("smThreadKicker");
+    const title = $("smThreadTitle");
+    const note = $("smThreadNote");
+    if (!head || !kicker || !title || !note) return;
+    head.hidden = false;
+    if (currentThread) {
+      kicker.textContent = currentThread.kicker || "人物互聊 · 二创";
+      title.textContent = currentThread.title || "";
+      note.hidden = false;
+      note.textContent = currentThread.sourceNote || "对白为二创，不是原著原文。";
+    } else {
+      kicker.textContent = "碑前留言";
+      title.textContent = x.isLegend ? `与${x.name}说一句` : "碑前留言";
+      note.hidden = true;
+      note.textContent = "";
+    }
+  }
+
+  function clearReply() {
+    replyTarget = null;
+    const bar = $("smReplyBar");
+    if (bar) bar.hidden = true;
+    const name = $("smReplyName");
+    const preview = $("smReplyPreview");
+    if (name) name.textContent = "";
+    if (preview) preview.textContent = "";
+    const input = $("smMsgInput");
+    if (input) {
+      input.placeholder = currentThread
+        ? "留一句话，或点某条留言回复。"
+        : "留一句话。只保存在当前浏览器，不上传服务器。";
+    }
+  }
+
+  function updateReplyBar() {
+    const bar = $("smReplyBar");
+    const name = $("smReplyName");
+    const preview = $("smReplyPreview");
+    const input = $("smMsgInput");
+    if (!bar || !name || !preview || !input) return;
+    if (!replyTarget) {
+      bar.hidden = true;
+      input.placeholder = currentThread
+        ? "留一句话，或点某条留言回复。"
+        : "留一句话。只保存在当前浏览器，不上传服务器。";
+      return;
+    }
+    bar.hidden = false;
+    name.textContent = replyTarget.name || "你";
+    preview.textContent = shortText(replyTarget.text, 46);
+    input.placeholder = `回复 @${replyTarget.name || "你"}：写下你的话`;
+  }
 
   function open(id) {
     const x = ALL.find((v) => v.id === id);
@@ -356,6 +487,8 @@
     U.store.markStele(x.id);
     updateStats();
     current = x;
+    currentThread = threadForLegend(x.id);
+    replyTarget = null;
     $("smName").textContent = x.name;
     $("smSub").textContent = `${(D.WORLD_META[x.world] || {}).name || ""} · ${x.realm}`;
     $("smEpitaph").textContent = "「" + (x.epitaph || "此人一生，不足为外人道。") + "」";
@@ -378,12 +511,10 @@
       : x.isLegend
       ? "原著人物的致敬条目，不是推演结果。"
       : "碑上的字是随机生成的，不必当真。";
-    const msgs = messagesFor(x.id);
-    $("smMsgs").innerHTML = msgs
-      .slice(-6)
-      .map((m) => messageHTML(m))
-      .join("");
+    setThreadHeader(x);
+    renderMessages();
     $("smMsgInput").value = "";
+    clearReply();
     $("steleOverlay").hidden = false;
     if (releaseHallTrap) releaseHallTrap();
     releaseHallTrap = U.trapFocus($("steleOverlay"), close);
@@ -397,6 +528,9 @@
       releaseHallTrap = null;
     }
     current = null;
+    currentThread = null;
+    replyTarget = null;
+    clearReply();
   }
 
   /* ---------- 交互 ---------- */
@@ -439,18 +573,41 @@
     U.toast("灯亮了");
   });
 
+  $("smMsgs").addEventListener("click", (e) => {
+    const button = e.target.closest("[data-reply-message]");
+    if (!button || !current) return;
+    const id = button.getAttribute("data-reply-message");
+    const target = messagesFor(current.id).find((m) => m.id === id);
+    if (!target) return;
+    replyTarget = { id: target.id, name: target.name || "你", text: target.text };
+    updateReplyBar();
+    $("smMsgInput").focus();
+  });
+
+  $("smReplyCancel").addEventListener("click", () => {
+    clearReply();
+    $("smMsgInput").focus();
+  });
+
   async function leave() {
     if (!current) return;
     const v = $("smMsgInput").value.trim();
     if (!v) return U.toast("写一句话再留");
-    MSG[current.id] = (MSG[current.id] || []).concat(v).slice(-20);
+    const key = composerKey();
+    const target = replyTarget ? { ...replyTarget } : null;
+    const message = {
+      id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: "你",
+      text: v,
+      createdAt: new Date().toISOString(),
+      replyTo: target,
+    };
+    MSG[key] = (MSG[key] || []).concat(message).slice(-80);
     if (!saveMsg()) return U.toast("这个浏览器不让保存留言");
     $("smMsgInput").value = "";
-    $("smMsgs").innerHTML = messagesFor(current.id)
-      .slice(-6)
-      .map((m) => messageHTML(m))
-      .join("");
-    U.toast("留在碑上了");
+    clearReply();
+    renderMessages();
+    U.toast(target ? "回复留在碑上了" : "留在碑上了");
   }
   $("smMsgBtn").addEventListener("click", leave);
   $("smMsgInput").addEventListener("keydown", (e) => {

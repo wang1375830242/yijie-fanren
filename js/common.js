@@ -5,8 +5,8 @@
   "use strict";
 
   const XD = (window.XD = window.XD || {});
-  XD.VERSION = "1.3.6";
-  XD.BUILD = "20261125a";
+  XD.VERSION = "1.3.7";
+  XD.BUILD = "20261130a";
 
   /* ---------- 随机 ---------- */
   function mulberry32(a) {
