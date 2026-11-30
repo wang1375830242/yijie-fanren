@@ -6,7 +6,7 @@
 
   const XD = (window.XD = window.XD || {});
   XD.VERSION = "1.3.7";
-  XD.BUILD = "20261130a";
+  XD.BUILD = "20261130b";
 
   /* ---------- 随机 ---------- */
   function mulberry32(a) {
