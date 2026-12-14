@@ -2866,6 +2866,146 @@
         .filter((item) => item.choice);
     }
 
+    afterword() {
+      const s = this.state;
+      const seed = Math.abs(Number(s.seed) || 0);
+      const voices = [];
+      const seen = new Set();
+      const pick = (list, salt) => list[(seed + (salt || 0)) % list.length];
+      const add = (role, name, text, relation) => {
+        const cleanName = String(name || "").trim().slice(0, 24);
+        if (!cleanName || seen.has(cleanName)) return;
+        seen.add(cleanName);
+        voices.push({
+          role: String(role || "故人"),
+          name: cleanName,
+          relation: String(relation || "").trim().slice(0, 24),
+          text: String(text || "").replace(/\s+/g, " ").trim(),
+        });
+      };
+
+      const partner =
+        s.partner ||
+        (Array.isArray(s.partnerHistory) && s.partnerHistory.length
+          ? s.partnerHistory[s.partnerHistory.length - 1]
+          : null);
+      if (partner) {
+        const separated = partner.status === "separated" || partner.status === "left";
+        const lost = partner.alive === false || !s.partner;
+        const lines = separated
+          ? [
+              "你答应过会回来。后来我学会了不再往山门那边看。",
+              "我们没有走到最后。可你留下的那盏灯，我还是没舍得灭。",
+              "你走你的路，我过我的桥。可每年下雪，我还是会想起你。",
+            ]
+          : lost
+          ? [
+              "你走后，我把你的旧衣收在柜底。每年晒一次，像你只是出了趟远门。",
+              "你总说修士不该回头。可我还是想，若那天我多问一句，会不会不一样。",
+              "你留下的那盏灯，我一直点着。灯芯换过几次，火还是同一团。",
+            ]
+          : [
+              "你走后的第三年，我把洞府前的灯留着。不是等谁回来，只是习惯了那一点亮。",
+              "你总说大道无情。可你每次出关，先看的还是那株桃树。",
+              "他们说你这一生走得很远。我只记得，你最后一次回头时，衣角沾着雪。",
+            ];
+        add(lost ? "道侣 · 旧信" : "道侣", partner.name, pick(lines, 1), partner.title || "道侣");
+      }
+
+      const disciple =
+        (s.disciples || []).find((d) => d && d.alive !== false) ||
+        (s.disciples || []).slice(-1)[0] ||
+        (s.discipleHistory || []).slice(-1)[0];
+      if (disciple) {
+        const lines = [
+          "师父教我的最后一课，是别把背影留给别人。可他走的时候，谁也没叫。",
+          "我后来也收了徒弟。每次想罚他们，就想起你当年只让我自己去想。",
+          "你留下的剑谱我抄了三遍。第三遍才看懂，你写的不是剑，是怎么活。",
+        ];
+        add(disciple.alive === false ? "弟子 · 旧记" : "弟子", disciple.name, pick(lines, 2), "亲传弟子");
+      }
+
+      const rival =
+        (s.rivals || []).find((r) => r && r.alive !== false) ||
+        (s.rivals || []).slice(-1)[0] ||
+        (s.rivalHistory || []).slice(-1)[0];
+      if (rival) {
+        const reconciled = rival.status === "reconciled";
+        const left = rival.status === "left";
+        const lines = reconciled
+          ? [
+              "我们最后没再动手。可我还是会想，如果当年那一剑偏半寸，会不会不一样。",
+              "你敬过我一杯酒，我到现在也没想明白，那算不算认输。",
+            ]
+          : left
+          ? [
+              "你走你的路，我过我的桥。听到你死的消息，我还是在桥上站了很久。",
+              "这一生没分出的胜负，下辈子也别提了。",
+            ]
+          : [
+              "我终究没赢过你。你死了，这句话也没法当面说了。",
+              "你欠我的那场架，拖了一辈子。下辈子别躲。",
+              "你活着的时候，我总想着怎么赢你。你死了，我反倒不知道该往哪走了。",
+            ];
+        add(rival.alive === false ? "对手 · 旧信" : "对手", rival.name, pick(lines, 3), "宿敌");
+      }
+
+      if (voices.length < 3) {
+        const oldFriend = (s.oldFriends || [])
+          .filter((person) => person && person.alive !== false)
+          .slice(-1)[0];
+        if (oldFriend) {
+          const lines = {
+            refugee: [
+              "你给过我一袋干粮。后来我活下来了，一直想还你。",
+              "那年你让我先走。我走了，可这句话一直没机会说。",
+            ],
+            herbalist: [
+              "你当年说，药能治伤，治不了命。我到现在才懂。",
+              "你救过我一回。后来我找了你很多年，只找到这块碑。",
+            ],
+            rival: [
+              "我们打过，也喝过。你死后，没人再跟我争那坛酒了。",
+              "你赢过我一次，就记了一辈子。现在没人跟我抬杠了。",
+            ],
+          };
+          add("故人", oldFriend.name, pick(lines[oldFriend.kind] || lines.refugee, 4), "旧交");
+        }
+      }
+
+      if (voices.length < 3 && s.sect && !/散修|散仙|无|凡俗|杂役/.test(s.sect)) {
+        const lines = [
+          "山门还在。你的名字刻在旧碑上，新来的弟子已经不知道是谁。",
+          "你为宗门做过的事，账上记着。可我记得的不是账。",
+          "你走后，山门前的钟还是照常响。只是敲钟的人，换了一拨。",
+        ];
+        add("同门", "一位同门", pick(lines, 5), s.sect);
+      }
+
+      if (voices.length < 3) {
+        const lines = [
+          "我不认识你。只是路过碑林，看见你的碑前有一盏没灭的灯。",
+          "你的碑上写着一句很短的话。我读了两遍，还是没懂。",
+          "这里很多碑。你的这块，字比别人的淡。",
+        ];
+        add("碑前", "一个路过的人", pick(lines, 6), "无名");
+      }
+      if (voices.length < 2) {
+        add("碑前", "一个后来读碑的人", "我读完了你的碑。走的时候，风把纸灰吹起来，像一场很小的雪。", "无名");
+      }
+
+      const intros = [
+        "你走后，几个人各自记得你。没有谁说得全对。",
+        "碑前的灯还亮着。来过的人，各自留下一段话。",
+        "一个人死了，关于他的说法才开始多起来。",
+      ];
+      return {
+        v: 1,
+        intro: pick(intros, 7),
+        voices: voices.slice(0, 3),
+      };
+    }
+
     buildActs() {
       const s = this.state;
       const birth = s.log.find((l) => l.kind === "birth");
@@ -3158,6 +3298,7 @@
         finale: s.finale || null,
         deeds,
         texture: this.lifeTexture(),
+        afterword: this.afterword(),
         peerLives: (Array.isArray(s.peers) ? s.peers : []).map((peer) => ({
           name: peer.name,
           gender: peer.gender,

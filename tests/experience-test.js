@@ -78,5 +78,17 @@ ok(peerLives.every((peer) => peer.name && typeof peer.age === "number"), "同辈
 
 const play = fs.readFileSync(path.join(ROOT, "play.html"), "utf8");
 ok(play.includes("endTexture") && play.includes("endPeers"), "结局页应包含纹理和同世四人容器");
+ok(play.includes("endAfterword") && play.includes("endAfterwordList"), "结局页应包含身后由谁说容器");
+
+sim.state.partner = { name: "沈青梧", alive: true, status: "present", title: "道侣" };
+sim.state.disciples = [{ name: "陆小满", alive: true, status: "present" }];
+sim.state.rivals = [{ name: "裴照", alive: true, status: "reconciled" }];
+const afterword = sim.summary().afterword;
+ok(afterword && afterword.voices.length === 3, "有完整关系时，身后由谁说应给三段声音");
+ok(afterword.voices.every((voice) => voice.role && voice.name && voice.text), "每段身后声音都应有身份、名字与正文");
+ok(afterword.voices.map((voice) => voice.name).join("|") === "沈青梧|陆小满|裴照", "身后声音应按道侣、弟子、对手顺序选取");
+const blankSim = new XD.Sim({ seed: 9302, world: "human" });
+const blankAfterword = blankSim.summary().afterword;
+ok(blankAfterword && blankAfterword.voices.length >= 2, "没有关系时，也应由碑前路人补足至少两段声音");
 
 console.log(`experience-test: ${checks} checks passed`);

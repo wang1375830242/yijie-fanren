@@ -1342,6 +1342,36 @@
       .join("");
   }
 
+  function renderEndAfterword() {
+    const box = $("endAfterword");
+    const intro = $("endAfterwordIntro");
+    const list = $("endAfterwordList");
+    if (!box || !intro || !list || !endSummary) return;
+    const afterword = endSummary.afterword;
+    const voices = afterword && Array.isArray(afterword.voices) ? afterword.voices : [];
+    if (!voices.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    intro.textContent = afterword.intro || "你走后，几个人各自记得你。没有谁说得全对。";
+    list.innerHTML = voices
+      .map((voice) => {
+        const relation = voice.relation
+          ? `<span class="afterword-relation">${U.esc(voice.relation)}</span>`
+          : "";
+        return `<article class="afterword-voice">
+          <div class="afterword-who">
+            <span class="afterword-role">${U.esc(voice.role || "故人")}</span>
+            <b class="afterword-name">${U.esc(voice.name || "无名")}</b>
+            ${relation}
+          </div>
+          <p class="afterword-text">「${U.esc(voice.text || "")}」</p>
+        </article>`;
+      })
+      .join("");
+  }
+
   function renderEndPeers() {
     const box = $("endPeers");
     const list = $("endPeerList");
@@ -1627,6 +1657,7 @@
         .join("") || '<div class="deed"><span class="deed-age">—</span><span>这一世没有留下什么值得记下的事。</span></div>';
 
     renderEndTexture();
+    renderEndAfterword();
     renderEndPeers();
     renderLegacy(endSummary.legacy);
     renderLegacyChoices();
