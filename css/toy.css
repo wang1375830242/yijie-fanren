@@ -1,0 +1,35 @@
+/* B 站 Toy 容器：用 SDK 返回的 safeArea 给顶部胶囊与底部互动条留白。 */
+html.toy-app body {
+  padding-top: var(--toy-safe-top, 0px);
+  padding-right: var(--toy-safe-right, 0px);
+  padding-bottom: var(--toy-safe-bottom, 0px);
+  padding-left: var(--toy-safe-left, 0px);
+}
+html.toy-app .nav,
+html.toy-app .topbar {
+  top: var(--toy-safe-top, 0px);
+}
+html.toy-app .nav-drawer {
+  top: calc(64px + var(--toy-safe-top, 0px));
+}
+html.toy-app .top {
+  top: var(--toy-safe-top, 0px);
+}
+html.toy-app .toast-stack {
+  bottom: calc(28px + var(--toy-safe-bottom, 0px));
+}
+html.toy-app .theme-fab {
+  bottom: calc(20px + var(--toy-safe-bottom, 0px));
+}
+html.toy-app .choice-resume {
+  right: calc(18px + var(--toy-safe-right, 0px));
+  bottom: calc(18px + var(--toy-safe-bottom, 0px));
+}
+html.toy-app .update-banner {
+  bottom: calc(20px + var(--toy-safe-bottom, 0px));
+}
+@media (max-width: 640px) {
+  html.toy-app .theme-fab {
+    bottom: calc(14px + var(--toy-safe-bottom, 0px));
+  }
+}

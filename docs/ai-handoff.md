@@ -1,6 +1,6 @@
 # AI 交接文档
 
-最后更新：2026-11-30
+最后更新：2026-12-22
 
 ## 一句话
 
@@ -8,10 +8,11 @@
 
 ## 当前版本
 
-- `1.3.8`，build `20261214a`
-- 最近提交：`1.3.8`（本次提交）
-- 结局页新增「身后由谁说」：道侣、弟子、对手、故人、同门或碑前路人的多视角留言；`summary.afterword` 可选字段，旧档自动隐藏。
-- 碑林详情人物互聊种子与“回复某条留言”仍在；数据在 `js/hall-threads.js`，回复只存本机。
+- `1.3.9`，build `20261222a`
+- 最近提交：`1.3.9`（本次提交）
+- 碑林去掉碑前留言、回复与人物互聊，只保留点灯、读碑和生平详情；`hall-threads.js` 已删除。
+- 新增 `js/toy-shell.js` + `css/toy.css`：仅 bilibili.com 加载 Toy SDK，按 `getContainerState().safeArea` / `onContainerChange()` 给顶部胶囊和底部互动条留白。
+- Toy 上线整理：`support.html` 去掉微信/支付宝收款码并改引导关注 B 站作者；about/codex/changelog 的站外链接改纯文本。
 - 主要入口：`index.html` → `play.html` → 结局页
 
 ## 关键文件
@@ -27,7 +28,7 @@
 | `js/replay-events.js` | 错认、身世真相、时代事件、誓约试炼 |
 | `js/old-friend-events.js` | 旧人回归：散修、宿敌、采药人后人 |
 | `js/changelog-data.js` | 玩家可感知更新的唯一来源 |
-| `js/hall-threads.js` | 碑林人物互聊种子与人物映射；对白为二创 |
+| `js/toy-shell.js` | B 站 Toy 容器安全区适配（普通浏览器不加载 SDK） |
 | `play.html` / `css/game.css` | 游戏界面与结局页样式 |
 
 ## 已完成（1.3.1）

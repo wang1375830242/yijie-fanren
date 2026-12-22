@@ -8,9 +8,13 @@
 
 ## 在线试玩
 
+B 站 Toy：<https://www.bilibili.com/toy/yijie-fanren/>
+
 GitHub Pages（静态版）：<https://wang1375830242.github.io/yijie-fanren/>
 
-GitHub Pages 只托管静态页面。游戏核心、人生记录、本机碑林与留言都在浏览器中运行，不需要后台服务器；此前的公共服务已停止。
+GitHub Pages 只托管静态页面。游戏核心、人生记录与本机碑林都在浏览器中运行，不需要后台服务器；此前的公共服务已停止。
+
+B 站 Toy 上传包：`npm run build:toy`（生成 `.tmp/yijie-fanren-toy-1.3.9.zip`，只含运行文件）。
 
 ## 怎么打开
 
@@ -24,7 +28,7 @@ start.bat
 
 `start.bat` 只是可选的本地静态服务器；也可以直接双击 `index.html` 离线游玩。核心玩法与碑林都在本机运行。
 
-没有构建步骤，没有 npm 依赖，没有外部字体或 CDN。游戏本体、碑林、留言和存档都可离线运行。
+没有构建步骤，没有 npm 依赖，没有外部字体或 CDN。游戏本体、碑林和存档都可离线运行。
 
 ## 页面
 
@@ -33,8 +37,7 @@ start.bat
 | `index.html` | 卷首。命盘、三界、投胎签、玩法说明、碑林预览 |
 | `play.html` | 推演一世。择界 → 命格卡 → 人生主界面 → 飞升 → 终局；结局含“身后由谁说” |
 | `life.html` | 人生短码只读回放 |
-| `hall.html` | 碑林。读别人的一生，点灯、留言，也可以回复某条人物留言 |
-| `guestbook.html` | 留言板关闭说明；请改去本机碑林 |
+| `hall.html` | 碑林。读别人的一生，点灯，看生平详情 |
 | `codex.html` | 万宝阁图鉴。境界 / 界域 / 宗门 / 法宝 / 丹药 / 妖兽 |
 | `changelog.html` | 更新纪事。按版本记录玩家可感知的变化 |
 | `about.html` | 这是怎么算的、数据与版权说明 |
@@ -137,23 +140,23 @@ start.bat
 
 ## 数据与隐私
 
-不需要登录，也不会上传。人生记录、速度、柔化模式偏好、本机碑林灯与留言都保存在当前浏览器：
+不需要登录，也不会上传。人生记录、速度、柔化模式偏好、本机碑林灯数都保存在当前浏览器：
 
 - `yijie.lives.v1` — 人生记录
 - `yijie.legacy.v1` — 下一世道果（一次性使用）
 - `yijie.run.v1` — 未完成的一世快照
 - `yijie.prefs.v1` — 速度、柔化模式等偏好
-- `yijie.messages.v1` / `yijie.candles.v1` — 本机碑林留言（含人物互聊回复）与灯数
+- `yijie.candles.v1` — 本机碑林灯数
 
 本机记录页（`account.html`）可以查看历史、成就、命格挑战与谱系，并导出 JSON。清理浏览器数据会一起清除这些记录；换设备或换浏览器不会自动带走。
 
-旧版 `server.py` 的账号、公共碑林和留言板 API 已不再被前端调用。留言板页面保留关闭说明；碑林固定为本机模式。
+旧版 `server.py` 的账号与公共碑林 API 已不再被前端调用；碑林固定为本机模式。
 
 ## 目录
 
 ```
 yijie-fanren/
-├─ index.html / play.html / hall.html / guestbook.html / codex.html / about.html / 404.html
+├─ index.html / play.html / hall.html / codex.html / about.html / 404.html
 ├─ robots.txt
 ├─ css/
 │  ├─ tokens.css      设计变量（颜色、字体、尺度、三界主题）
@@ -176,7 +179,6 @@ yijie-fanren/
 │  ├─ game.js         推演界面驱动
 │  ├─ landing.js      落地页
 │  ├─ hall.js         碑林
-│  ├─ hall-threads.js 碑林人物互聊种子与回复映射
 │  ├─ codex.js        图鉴
 │  └─ about.js        数据导出
 └─ assets/favicon.svg · og.png

@@ -2,8 +2,8 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const pages = ["index.html", "play.html", "hall.html", "guestbook.html", "codex.html", "about.html", "changelog.html", "account.html", "support.html"];
-const cssFiles = ["css/base.css", "css/tokens.css", "css/day.css", "css/guestbook.css", "css/account.css", "css/support.css"];
+const pages = ["index.html", "play.html", "hall.html", "codex.html", "about.html", "changelog.html", "account.html", "support.html"];
+const cssFiles = ["css/base.css", "css/tokens.css", "css/day.css", "css/toy.css", "css/account.css", "css/support.css"];
 let checks = 0;
 
 function ok(value, message) {
@@ -28,9 +28,8 @@ ok(/id="choiceOverlay"/.test(play) && /role="dialog"/.test(play), "play: choice 
 ok(/aria-modal="true"/.test(play), "play: choice dialog should be modal");
 ok(/id="log"[^>]*aria-live="polite"/.test(play), "play: log should announce updates");
 
-const guestbook = read("guestbook.html");
-ok(guestbook.includes("留言板已关闭") && guestbook.includes('aria-labelledby="closedTitle"'), "guestbook: closed notice is accessible");
-ok(!/<form[^>]*id="gbForm"/.test(guestbook), "guestbook: closed page should not keep a submit form");
+const hallHtml = read("hall.html");
+ok(!/id="smMsgInput"/.test(hallHtml) && !/id="smMsgs"/.test(hallHtml), "hall: message UI should be removed");
 
 const css = cssFiles.map(read).join("\n");
 ok(/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(css), "css: missing reduced-motion fallback");

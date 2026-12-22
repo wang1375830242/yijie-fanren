@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>碑林 · 一介凡人</title>
-<meta name="description" content="这里安放着走到最后的人生。点一盏灯，留一句话，或者只是看看别人怎么活完这一世。">
+<meta name="description" content="这里安放着走到最后的人生。点一盏灯，或者只是看看别人怎么活完这一世。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="碑林 · 一介凡人">
-<meta property="og:description" content="安放走到最后的人生。点灯、留言，或随机遇见一段人生。">
+<meta property="og:description" content="安放走到最后的人生。点灯，或随机遇见一段人生。">
 <meta property="og:image" content="assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0f0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script src="js/theme-init.js?v=20261214a"></script>
+<script src="js/theme-init.js?v=20261222a"></script>
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css?v=20261214a">
-<link rel="stylesheet" href="css/update.css?v=20261214a">
+<link rel="stylesheet" href="css/base.css?v=20261222a">
+<link rel="stylesheet" href="css/update.css?v=20261222a">
 <link rel="stylesheet" href="css/landing.css">
-<link rel="stylesheet" href="css/game.css?v=20261214a">
-<link rel="stylesheet" href="css/hall.css?v=20261214a">
-<link rel="stylesheet" href="css/day.css?v=20261214a">
-<link rel="stylesheet" href="css/spec.css?v=20261214a">
-<link rel="stylesheet" href="css/spec-build.css?v=20261214a">
+<link rel="stylesheet" href="css/game.css?v=20261222a">
+<link rel="stylesheet" href="css/hall.css?v=20261222a">
+<link rel="stylesheet" href="css/day.css?v=20261222a">
+<link rel="stylesheet" href="css/spec.css?v=20261222a">
+<link rel="stylesheet" href="css/spec-build.css?v=20261222a">
+<link rel="stylesheet" href="css/toy.css">
 </head>
 <body class="hall-page">
 <noscript><div class="noscript">这个站点需要 JavaScript 才能打开碑林。请开启后刷新。</div></noscript>
@@ -54,8 +55,8 @@
     <p class="chapter-no">卷三</p>
     <h1>碑林</h1>
     <p class="page-lede">
-      这里安放着走到最后的人生。你可以在任何一座碑前点一盏灯，留一句话。
-      碑林为纯本机模式：灯与留言只存在你的浏览器里，不上传服务器。
+      这里安放着走到最后的人生。你可以在任何一座碑前点一盏灯。
+      碑林为纯本机模式：灯只存在你的浏览器里，不上传服务器。
     </p>
     <div class="hall-stats">
       <span><b id="statTotal">0</b> 座碑</span>
@@ -64,7 +65,7 @@
       <span><b id="statStreak">0</b> 世连续</span>
       <span><b id="statCandles">0</b> 盏灯</span>
     </div>
-    <p class="hall-status" id="hallStatus">本机碑林 · 灯与留言只保存在这个浏览器。</p>
+    <p class="hall-status" id="hallStatus">本机碑林 · 灯只保存在这个浏览器。</p>
   </div>
 </header>
 
@@ -101,24 +102,6 @@
       <span id="smCandles">0 盏</span>
       <span class="sm-flame" aria-hidden="true"></span>
     </div>
-    <div class="sm-thread-head" id="smThreadHead" hidden>
-      <div>
-        <p class="sm-thread-kicker" id="smThreadKicker">碑前留言</p>
-        <h4 class="sm-thread-title" id="smThreadTitle"></h4>
-      </div>
-      <span class="sm-thread-meta" id="smThreadMeta"></span>
-    </div>
-    <p class="sm-thread-note" id="smThreadNote" hidden></p>
-    <div class="sm-msgs" id="smMsgs" aria-live="polite"></div>
-    <div class="sm-reply" id="smReplyBar" hidden>
-      <button class="sm-reply-cancel" id="smReplyCancel" type="button" aria-label="取消回复">×</button>
-      <span>回复 <b id="smReplyName"></b></span>
-      <span class="sm-reply-preview" id="smReplyPreview"></span>
-    </div>
-    <div class="sm-msg">
-      <input id="smMsgInput" maxlength="120" placeholder="留一句话。只保存在当前浏览器，不上传服务器。" aria-label="留言">
-      <button class="btn btn--sm" id="smMsgBtn" type="button">留</button>
-    </div>
     <div class="prompt-foot">
       <button class="btn" id="smClose" type="button">合 上</button>
       <span id="smNote">碑上的字是随机生成的，不必当真。</span>
@@ -135,13 +118,13 @@
   </div>
 </footer>
 
-<script src="js/common.js?v=20261214a"></script>
-<script src="js/update-check.js?v=20261214a"></script>
-<script src="js/spec-build.js?v=20261214a"></script>
-<script src="js/spec-theme.js?v=20261214a"></script>
-<script src="js/data.js?v=20261214a"></script>
-<script src="js/canon.js?v=20261214a"></script>
-<script src="js/hall-threads.js?v=20261214a"></script>
-<script src="js/hall.js?v=20261214a"></script>
+<script src="js/common.js?v=20261222a"></script>
+<script src="js/update-check.js?v=20261222a"></script>
+<script src="js/spec-build.js?v=20261222a"></script>
+<script src="js/spec-theme.js?v=20261222a"></script>
+<script src="js/data.js?v=20261222a"></script>
+<script src="js/canon.js?v=20261222a"></script>
+<script src="js/hall.js?v=20261222a"></script>
+<script src="js/toy-shell.js?v=20261222a"></script>
 </body>
 </html>

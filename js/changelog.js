@@ -124,16 +124,6 @@
     }
     item.appendChild(body);
 
-    if (change.commit) {
-      const link = document.createElement("a");
-      link.className = "cl-commit";
-      link.href = `https://github.com/wang1375830242/yijie-fanren/commit/${change.commit}`;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = change.commit.slice(0, 7);
-      link.title = "查看这次提交";
-      item.appendChild(link);
-    }
     return item;
   }
 

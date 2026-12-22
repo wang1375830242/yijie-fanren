@@ -122,10 +122,9 @@ function waitForChrome(port) {
         expected: true,
       },
       { url: `${base}/play.html`, expression: "document.title.includes('一介凡人')", expected: true },
-      { url: `${base}/guestbook.html`, expression: "document.title.includes('留言板')", expected: true },
       { url: `${base}/account.html`, expression: "document.title.includes('本机记录') && !!window.XD.LifeCard && !!window.XD.Achievements && !!window.XD.Challenges && !!window.XD.LifeCode && !!document.getElementById('shareCanvas')", expected: true },
       { url: `${base}/life.html`, expression: "document.title.includes('人生短码')", expected: true },
-      { url: `${base}/support.html`, expression: "document.title.includes('赞助')", expected: true },
+      { url: `${base}/support.html`, expression: "document.title.includes('支持')", expected: true },
       {
         url: `${base}/play.html?speed=qa`,
         expression: "(() => { const top = document.querySelector('#speeds button[data-speed=\"12\"]'); const menu = document.querySelector('#menuSpeeds button[data-mspeed=\"12\"]'); if (!top || !menu) return false; top.click(); return top.classList.contains('on') && menu.classList.contains('on') && localStorage.getItem('yijie.prefs.v1').includes('\"speed\":12'); })()",
@@ -137,8 +136,8 @@ function waitForChrome(port) {
         expected: true,
       },
       {
-        url: `${base}/hall.html?reply=qa`,
-        expression: "(async () => { const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); const stele = document.querySelector('.wall-stele[data-id=\"legend-hanli\"]'); if (!stele) return false; stele.click(); await sleep(250); const reply = document.querySelector('#smMsgs [data-reply-message]'); const input = document.getElementById('smMsgInput'); if (!reply || !input) return false; reply.click(); input.value = '测试回复'; document.getElementById('smMsgBtn').click(); await sleep(250); return document.querySelectorAll('#smMsgs .hall-message').length === 7 && !!document.querySelector('#smMsgs .hall-reply-quote'); })()",
+        url: `${base}/hall.html`,
+        expression: "(async () => { const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); const stele = document.querySelector('.wall-stele[data-id=\"legend-hanli\"]'); if (!stele) return false; stele.click(); await sleep(250); const overlay = document.getElementById('steleOverlay'); return !!overlay && !overlay.hidden && !document.getElementById('smMsgInput') && !document.getElementById('smMsgs'); })()",
         expected: true,
       },
     ];

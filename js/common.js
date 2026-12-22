@@ -5,8 +5,8 @@
   "use strict";
 
   const XD = (window.XD = window.XD || {});
-  XD.VERSION = "1.3.8";
-  XD.BUILD = "20261214a";
+  XD.VERSION = "1.3.9";
+  XD.BUILD = "20261222a";
 
   /* ---------- 随机 ---------- */
   function mulberry32(a) {
@@ -368,7 +368,7 @@
     const menu = document.createElement("div");
     menu.className = "nav-more-menu";
     menu.hidden = true;
-    ["a[href=\"changelog.html\"]", "a[href=\"about.html\"]", "a[href=\"support.html\"]"].forEach((selector) => {
+    ["a[href=\"changelog.html\"]", "a[href=\"about.html\"]"].forEach((selector) => {
       const link = links.querySelector(selector);
       if (link) menu.appendChild(link);
     });
@@ -404,17 +404,12 @@
     const accountLink = document.createElement("a");
     accountLink.href = "account.html";
     accountLink.textContent = "本机记录";
-    const supportLink = document.createElement("a");
-    supportLink.href = "support.html";
-    supportLink.textContent = "赞助";
     if (bar) {
       const links = bar.querySelector(".nav-links");
       if (links && !links.querySelector('a[href="account.html"]')) links.insertBefore(accountLink.cloneNode(true), links.querySelector(".nav-cta") || null);
-      if (links && !links.querySelector('a[href="support.html"]')) links.insertBefore(supportLink.cloneNode(true), links.querySelector(".nav-cta") || null);
     }
     const accountDrawer = document.querySelector(".nav-drawer");
     if (accountDrawer && !accountDrawer.querySelector('a[href="account.html"]')) accountDrawer.appendChild(accountLink);
-    if (accountDrawer && !accountDrawer.querySelector('a[href="support.html"]')) accountDrawer.appendChild(supportLink);
     if (bar) setupNavMore(bar);
     if (bar) {
       const onScroll = () => bar.classList.toggle("is-solid", window.scrollY > 24);

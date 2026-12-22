@@ -15,6 +15,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .reveal{animation:none}.dial-slow,.dial-reverse,.orbit-life,.scroll-cue:after{animation:none}.system-panel{animation:none}.bar-fill{transition:none}.player{display:none}}
 @media print{.top,.rail,.player,.scroll-cue,.finale-bottom,.noise{display:none}.scene{min-height:auto;padding:45px 25px;break-inside:avoid}.reveal{opacity:1;transform:none}.hero,.finale{min-height:650px}.system-panel{display:block}.system-nav{display:none}.artifact{min-height:auto}.dial-slow,.dial-reverse,.orbit-life{animation:none}.print-only{display:block}}
 </style>
+<link rel="stylesheet" href="css/toy.css">
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div><div class="progress" id="progress" aria-hidden="true"></div>
@@ -61,5 +62,6 @@ addEventListener('keydown',e=>{if(e.target.matches('button,a,input,textarea,sele
 applyMotion();setCurrent(0);setTimeout(()=>$('#hero').classList.add('is-seen'),80);
 })();
 </script>
+<script src="js/toy-shell.js?v=20261222a"></script>
 </body>
 </html>

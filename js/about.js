@@ -144,7 +144,7 @@
     U.store.clearRun();
     U.store.clearLineage();
     U.store.clearSteles();
-    ["yijie.messages.v1", "yijie.candles.v1", "yijie.visitor.v1"].forEach((k) => {
+    ["yijie.candles.v1", "yijie.visitor.v1"].forEach((k) => {
       try {
         localStorage.removeItem(k);
       } catch (e) {}
