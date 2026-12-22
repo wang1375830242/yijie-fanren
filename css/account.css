@@ -26,6 +26,9 @@
 .account-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .account-note { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 18px 0 0; }
 .account-note summary { cursor: pointer; color: var(--text); }
+.cloud-save-panel h2 { font-size: 22px; font-weight: 400; letter-spacing: .1em; margin: 0 0 8px; }
+.cloud-save-panel .kicker { color: var(--gold); font-size: 11px; letter-spacing: .2em; margin: 0 0 8px; }
+.cloud-save-panel .account-note { margin-top: 0; }
 @media (max-width: 640px) { .account-main { padding: 36px 16px 70px; } .account-panel { padding: 18px; } }
 
 

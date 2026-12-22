@@ -1,8 +1,9 @@
 /* ==========================================================================
    碑林 · 逻辑
    ========================================================================== */
-(function () {
+(async function () {
   "use strict";
+  if (window.XD && window.XD.ToyCloud && window.XD.ToyCloud.ready) await window.XD.ToyCloud.ready;
   const XD = window.XD;
   const U = XD.util;
   const D = XD.DATA;
@@ -288,7 +289,7 @@
   function setStatus() {
     const el = $("hallStatus");
     if (!el) return;
-    el.textContent = "本机碑林 · 灯只保存在这个浏览器，不上传服务器。";
+    el.textContent = "本机碑林 · 灯只保存在这个浏览器；B 站 Toy 内随云存档同步。";
     el.classList.remove("is-online");
   }
 

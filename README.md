@@ -8,9 +8,9 @@
 
 ## 在线试玩
 
-B 站 Toy：<https://www.bilibili.com/toy/yijie-fanren/>
+B 站 Toy（`bilibili-toy` 分支）：<https://www.bilibili.com/toy/yijie-fanren/> —— Toy 内使用 B 站账号云存储跨设备云存档。
 
-GitHub Pages（静态版）：<https://wang1375830242.github.io/yijie-fanren/>
+GitHub Pages（`main` 分支，1.3.8）：<https://wang1375830242.github.io/yijie-fanren/>
 
 GitHub Pages 只托管静态页面。游戏核心、人生记录与本机碑林都在浏览器中运行，不需要后台服务器；此前的公共服务已停止。
 

@@ -28,6 +28,9 @@
 
   function start(toy) {
     if (!toy || typeof toy.getContainerState !== "function") return;
+    try {
+      window.dispatchEvent(new CustomEvent("yijie:toy-ready", { detail: toy }));
+    } catch (err) {}
     Promise.resolve()
       .then(function () {
         return toy.getContainerState();

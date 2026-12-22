@@ -1,8 +1,9 @@
 /* ==========================================================================
    关于 · 数据操作
    ========================================================================== */
-(function () {
+(async function () {
   "use strict";
+  if (window.XD && window.XD.ToyCloud && window.XD.ToyCloud.ready) await window.XD.ToyCloud.ready;
   const XD = window.XD;
   const U = XD.util;
   const $ = (id) => document.getElementById(id);
@@ -137,8 +138,8 @@
     U.store.setSteles([...(U.store.steles() || []), ...valid]);
   }
 
-  $("btnClear").addEventListener("click", () => {
-    if (!confirm("清空本机所有人生记录、未完成的一世与道果？这个操作不能撤销。")) return;
+  $("btnClear").addEventListener("click", async () => {
+    if (!confirm("清空本机所有人生记录、未完成的一世与道果？这个操作不能撤销。B 站 Toy 内也会清空云存档。")) return;
     U.store.clearLives();
     U.store.clearLegacy();
     U.store.clearRun();
@@ -156,6 +157,10 @@
     } catch (e) {}
     U.toast("都清干净了");
     refresh();
+    if (window.XD && XD.ToyCloud) {
+      if (XD.ToyCloud.notifyLocalChange) XD.ToyCloud.notifyLocalChange();
+      if (XD.ToyCloud.flushNow) await XD.ToyCloud.flushNow();
+    }
   });
 
   $("btnExport").addEventListener("click", () => {

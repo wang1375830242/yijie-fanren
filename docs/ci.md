@@ -27,6 +27,7 @@ node tests/build-reachability.js
 node tests/changelog-check.js
 node tests/update-check.js
 node tests/life-code-test.js
+node tests/toy-cloud-save-test.js
 ```
 
 项目仍然没有前端 npm 依赖、没有构建步骤，`package.json` 只提供测试脚本入口。`browser-smoke.js` 没有 Chrome 时会自动跳过。

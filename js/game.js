@@ -2053,7 +2053,8 @@
     },
   };
 
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (window.XD && window.XD.ToyCloud && window.XD.ToyCloud.ready) await window.XD.ToyCloud.ready;
     initBirth();
     bind();
     maybeResume();

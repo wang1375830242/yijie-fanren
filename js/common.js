@@ -6,7 +6,7 @@
 
   const XD = (window.XD = window.XD || {});
   XD.VERSION = "1.3.9";
-  XD.BUILD = "20261222a";
+  XD.BUILD = "20261222b";
 
   /* ---------- 随机 ---------- */
   function mulberry32(a) {
@@ -85,6 +85,12 @@
   function write(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
+      try {
+        if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+          const event = typeof CustomEvent === "function" ? new CustomEvent("yijie:save", { detail: { key } }) : new Event("yijie:save");
+          window.dispatchEvent(event);
+        }
+      } catch (e) {}
       return true;
     } catch (e) {
       return false;

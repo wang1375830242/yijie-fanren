@@ -1,8 +1,9 @@
 /* ==========================================================================
-   本机记录 · 只读本地存档，不登录、不同步、不请求后端
+   本机记录 · 本地存档 + B 站 Toy 云存档
    ========================================================================== */
-(function () {
+(async function () {
   "use strict";
+  if (window.XD && window.XD.ToyCloud && window.XD.ToyCloud.ready) await window.XD.ToyCloud.ready;
   const XD = window.XD;
   const U = XD.util;
   const $ = (id) => document.getElementById(id);

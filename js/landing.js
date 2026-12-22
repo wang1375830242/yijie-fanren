@@ -1,8 +1,9 @@
 /* ==========================================================================
    一介凡人 · 落地页
    ========================================================================== */
-(function () {
+(async function () {
   "use strict";
+  if (window.XD && window.XD.ToyCloud && window.XD.ToyCloud.ready) await window.XD.ToyCloud.ready;
   const XD = window.XD;
   const U = XD.util;
   const A = XD.art;

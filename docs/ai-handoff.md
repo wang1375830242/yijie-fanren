@@ -8,10 +8,11 @@
 
 ## 当前版本
 
-- `1.3.9`，build `20261222a`
+- `1.3.9`，build `20261222b`（B 站 Toy 分支 `bilibili-toy`；`main` 停在 1.3.8 GitHub Pages 版）
 - 最近提交：`1.3.9`（本次提交）
 - 碑林去掉碑前留言、回复与人物互聊，只保留点灯、读碑和生平详情；`hall-threads.js` 已删除。
 - 新增 `js/toy-shell.js` + `css/toy.css`：仅 bilibili.com 加载 Toy SDK，按 `getContainerState().safeArea` / `onContainerChange()` 给顶部胶囊和底部互动条留白。
+- 新增 `js/toy-cloud-save.js`：Toy SDK 云存储跨设备云存档；页面脚本先 `await XD.ToyCloud.ready`，快照 gzip+base64 分片存 `yjcs_<gen>_<i>` + `yjcs_meta`，本地写入后节流上传，页面隐藏/离开时冲。
 - Toy 上线整理：`support.html` 去掉微信/支付宝收款码并改引导关注 B 站作者；about/codex/changelog 的站外链接改纯文本。
 - 主要入口：`index.html` → `play.html` → 结局页
 
@@ -29,6 +30,7 @@
 | `js/old-friend-events.js` | 旧人回归：散修、宿敌、采药人后人 |
 | `js/changelog-data.js` | 玩家可感知更新的唯一来源 |
 | `js/toy-shell.js` | B 站 Toy 容器安全区适配（普通浏览器不加载 SDK） |
+| `js/toy-cloud-save.js` | B 站 Toy 云存档：合并、gzip 分片、节流上传、立即同步 |
 | `play.html` / `css/game.css` | 游戏界面与结局页样式 |
 
 ## 已完成（1.3.1）
@@ -41,7 +43,7 @@
 - 散修道统：`rogue_path_choice` + `maybeRogueIdentity`，仅人界散修筑基后一次，只开游侠。
 - 高境比例：元婴→化神 `breakForecast` 额外 -0.40，只卡这一层。
 - 故人回身：`oldFriends` 私有记录 + `maybeOldFriends`；一生最多一次，旧档无字段静默关闭。
-- 核心推演、结局、图表、本地存档均可离线运行；不依赖后端，账号登录/同步已移除。
+- 核心推演、结局、图表、本地存档均可离线运行；不依赖自建后端。B 站 Toy 分支在 Toy 内使用 B 站账号云存档，其他环境仍只存本机。
 - 开发工作台统计：`tools/update-dev-usage.js` + `.githooks/pre-commit`；首次安装运行 `npm run hooks:install`，提交前自动刷新并暂存 `assets/dev-usage.json` / `.js`。
 - 旧存档兼容：缺失道心与重开字段自动补默认值。
 
